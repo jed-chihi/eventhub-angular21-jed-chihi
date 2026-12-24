@@ -1,0 +1,11 @@
+<section class="detail">
+<a class="back" routerLink="/events">← Back to events</a>
+@if (event(); as item) {
+<div class="detail-panel"><img [src]="item.imageUrl" [alt]="item.category + ' illustration'">
+<div class="detail-content"><div class="eyebrow muted">{{item.category}}</div><h1>{{item.title}}</h1>
+<p class="date">{{item.date | date:'fullDate'}} · {{item.place}}</p>
+<p>{{item.description}}</p><strong>{{item.price === 0 ? 'Free' : (item.price | currency:'USD')}}</strong>
+<button class="favorite-button" [class.active]="saved()" (click)="toggle(item.id)">{{saved() ? '♥ Remove from favorites' : '♡ Add to favorites'}}</button>
+</div></div>
+} @else { <h1>Event not found</h1><p>No event matches this ID.</p> }
+</section>
