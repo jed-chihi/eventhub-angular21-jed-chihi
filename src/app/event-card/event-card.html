@@ -1,9 +1,28 @@
 <article class="card">
-<div class="card-art"><img [src]="event().imageUrl" [alt]="event().category + ' illustration'"><span class="badge">{{event().category | uppercase}}</span></div>
-<div class="card-body">
-<div class="date">{{event().date | date:'EEE, MMM d, y'}}</div>
-<h3>{{event().title}}</h3><p class="place">{{event().place}}</p>
-<div class="card-bottom"><strong>{{event().price === 0 ? 'Free' : (event().price | currency:'USD':'symbol':'1.0-2')}}</strong>
-<a [routerLink]="['/events',event().id]">View details →</a></div>
-<button class="favorite-button" type="button" [class.active]="favorite()" [attr.aria-pressed]="favorite()" (click)="favoriteChange.emit(event().id)">{{favorite() ? '♥ Remove from favorites' : '♡ Add to favorites'}}</button>
-</div></article>
+  <div class="card-art">
+    <img [src]="event().imageUrl" [alt]="event().category + ' illustration'" /><span
+      class="badge"
+      >{{ event().category | uppercase }}</span
+    >
+  </div>
+  <div class="card-body">
+    <div class="date">{{ event().date | date: 'EEE, MMM d, y' }}</div>
+    <h3>{{ event().title }}</h3>
+    <p class="place">{{ event().place }}</p>
+    <div class="card-bottom">
+      <strong>{{
+        event().price === 0 ? 'Free' : (event().price | currency: 'USD' : 'symbol' : '1.0-2')
+      }}</strong>
+      <a [routerLink]="['/events', event().id]">View details →</a>
+    </div>
+    <button
+      class="favorite-button"
+      type="button"
+      [class.active]="favorite()"
+      [attr.aria-pressed]="favorite()"
+      (click)="favoriteChange.emit(event().id)"
+    >
+      {{ favorite() ? '♥ Remove from favorites' : '♡ Add to favorites' }}
+    </button>
+  </div>
+</article>

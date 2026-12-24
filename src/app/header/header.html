@@ -1,7 +1,14 @@
-<header class="topbar"><div class="nav-inner">
-<a class="brand" routerLink="/events"><span class="brand-mark">E</span>EventHub<span class="brand-dot">.</span></a>
-<nav aria-label="Main navigation">
-<a routerLink="/events" routerLinkActive="selected">Events</a>
-<a routerLink="/favorites" routerLinkActive="selected">Favorites <span class="count">{{count()}}</span></a>
-<a routerLink="/about" routerLinkActive="selected">About</a>
-</nav></div></header>
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/events"
+      ><span class="brand-mark">E</span>EventHub<span class="brand-dot">.</span></a
+    >
+    <nav aria-label="Main navigation">
+      <a routerLink="/events" routerLinkActive="selected">Events</a>
+      <a routerLink="/favorites" routerLinkActive="selected"
+        >Favorites <span class="count">{{ count() }}</span></a
+      >
+      <a routerLink="/about" routerLinkActive="selected">About</a>
+    </nav>
+  </div>
+</header>
